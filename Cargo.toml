@@ -18,7 +18,7 @@ resolver = "2"
 default = []
 all = ["all-adapters", "serde"]
 default-adapters = ["panda", "socketcan"]
-all-adapters = ["default-adapters", "vector-xl", "j2534", "peak"]
+all-adapters = ["default-adapters", "vector-xl", "j2534", "peak", "cansub"]
 serde = ["dep:serde", "arrayvec/serde"]
 
 # adapters
@@ -27,6 +27,7 @@ j2534 = ["dep:libloading", "dep:winreg"]
 panda = ["dep:rusb"]
 peak = ["dep:rusb"]
 socketcan = ["dep:libc"]
+cansub = ["dep:rustls", "dep:serde_json", "dep:tungstenite"]
 
 # adapter tests
 test-j2534 = ["j2534"]
@@ -35,6 +36,7 @@ test-peak = ["peak"]
 test-socketcan = ["socketcan"]
 test-vcan = ["socketcan"]
 test-vector = ["vector-xl"]
+test-cansub = ["cansub"]
 test-doip = []
 
 [dependencies]
@@ -43,13 +45,16 @@ async-stream = "0.3.5"
 bstr = "1.9.0"
 hex = "0.4"
 rusb = { version = "0.9", optional = true }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"], optional = true }
 serde = { version = "1.0.197", features = ["derive"], optional = true }
+serde_json = { version = "1.0", optional = true }
 strum = "0.26"
 strum_macros = "0.26"
 thiserror = "1.0.58"
 tokio = { version = "1.36.0", features = ["full"] }
 tokio-stream = "0.1.14"
 tracing = "0.1"
+tungstenite = { version = "0.30", default-features = false, features = ["handshake"], optional = true }
 socket2 = "0.6.0"
 
 [target.'cfg(target_os = "linux")'.dependencies]

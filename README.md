@@ -37,6 +37,7 @@ Rust adapter support is opt-in; no hardware adapters are enabled by default.
 | PEAK PCAN-USB FD family | Linux, macOS, Windows (raw USB) | `peak` |
 | J2534 PassThru | Windows | `j2534` |
 | Vector XL | Windows x64 | `vector-xl` |
+| CSS Electronics CANsub | Linux, macOS, Windows (USB, Ethernet) | `cansub` |
 
 `default-adapters` enables panda and SocketCAN; `all-adapters` enables every
 backend supported on the target platform. Adapter implementations and discovery

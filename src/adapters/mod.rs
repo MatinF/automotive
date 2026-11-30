@@ -1,5 +1,9 @@
 //! Hardware adapter implementations, discovery, and shared configuration helpers.
 
+#[cfg(feature = "cansub")]
+#[cfg_attr(docsrs, doc(cfg(feature = "cansub")))]
+pub mod cansub;
+
 #[cfg(all(target_os = "windows", feature = "j2534"))]
 #[cfg_attr(docsrs, doc(cfg(all(target_os = "windows", feature = "j2534"))))]
 pub mod j2534;
@@ -21,6 +25,7 @@ pub mod socketcan;
 pub mod vector;
 
 #[cfg(any(
+    feature = "cansub",
     feature = "panda",
     feature = "peak",
     all(target_os = "windows", feature = "vector-xl")

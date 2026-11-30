@@ -55,6 +55,16 @@ fn vector_config() -> automotive::adapters::vector::VectorConfig {
         .unwrap()
 }
 
+#[cfg(feature = "test-cansub")]
+fn cansub_config() -> automotive::adapters::cansub::CansubConfig {
+    // Device address, e.g. 192.168.1.10 or aabbccdd-usb.local. Uses CAN1.
+    let address = std::env::var("CANSUB_ADDRESS").expect("CANSUB_ADDRESS must be set");
+    automotive::adapters::cansub::CansubConfig::builder(address, 1)
+        .bitrate(|bitrate| bitrate.bitrate(500_000).sample_point(0.8))
+        .build()
+        .unwrap()
+}
+
 fn get_test_frames(amount: usize) -> Vec<Frame> {
     let mut frames = vec![];
 
@@ -249,6 +259,22 @@ fn peak_bulk_send_sync() {
 async fn peak_bulk_send_async() {
     let peak = automotive::adapters::peak::PeakAdapter::new_async(peak_config()).unwrap();
     bulk_send(&peak).await;
+}
+
+#[cfg(feature = "test-cansub")]
+#[test]
+#[serial_test::serial]
+fn cansub_bulk_send_sync() {
+    let mut cansub = automotive::adapters::cansub::CansubAdapter::new(cansub_config()).unwrap();
+    bulk_send_sync(&mut cansub);
+}
+
+#[cfg(feature = "test-cansub")]
+#[tokio::test]
+#[serial_test::serial]
+async fn cansub_bulk_send_async() {
+    let cansub = automotive::adapters::cansub::CansubAdapter::new_async(cansub_config()).unwrap();
+    bulk_send(&cansub).await;
 }
 
 #[cfg(feature = "test-socketcan")]

@@ -71,6 +71,10 @@ pub enum Error {
     #[cfg(feature = "peak")]
     #[error(transparent)]
     PeakError(#[from] crate::adapters::peak::Error),
+
+    #[cfg(feature = "cansub")]
+    #[error(transparent)]
+    CansubError(#[from] crate::adapters::cansub::Error),
 }
 
 impl From<crate::can::bitrate::BitrateError> for Error {
